@@ -8,6 +8,10 @@ variable "project_name" {
   default = "terraform-aws-infra"
 }
 
+variable "instance_type" {
+  default = "t3.micro"
+}
+
 # VPC network range - 65,536 possible IP addresses
 variable "vpc_cidr" {
   default = "10.0.0.0/16"
