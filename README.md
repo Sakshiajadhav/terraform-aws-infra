@@ -112,3 +112,30 @@ Terraform · AWS (VPC, EC2, ALB, ASG, S3, DynamoDB) · Python / Flask · Gunicor
 Phases 1–5 complete: tooling setup, remote state, networking, compute/load balancing, and application deployment — verified end-to-end via a live `terraform apply`, a passing ALB health check, and a public `curl` request routed through the full stack, followed by `terraform destroy`.
 
 Planned next: monitoring (Prometheus/Grafana), CI/CD (GitHub Actions), and expanded documentation.
+
+
+## Evidence
+
+**Remote state backend initialized (S3 + DynamoDB):**
+![Remote state init](screenshots/remote-state-init.png)
+
+**Bug fix: t2.micro is not free-tier eligible in ap-south-1, corrected to t3.micro:**
+![t3.micro fix](screenshots/t3-micro-fix.png)
+
+**EC2 instance running, passing status checks:**
+![EC2 running](screenshots/ec2-running.png)
+
+**Auto Scaling Group capacity and launch template:**
+![ASG details](screenshots/asg-details.png)
+
+**Terraform apply — 15 resources created:**
+![Terraform apply complete](screenshots/terraform-apply-complete.png)
+
+**ALB target group healthy on port 8000, after fixing the port mismatch:**
+![Target group healthy](screenshots/target-group-healthy.png)
+
+**End-to-end verification via public ALB DNS name:**
+![Curl verification](screenshots/curl-verification.png)
+
+**Terraform destroy — clean teardown, 15 resources destroyed:**
+![Terraform destroy complete](screenshots/terraform-destroy-complete.png)
